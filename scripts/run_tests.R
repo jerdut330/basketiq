@@ -1,0 +1,5 @@
+source("global.R", encoding = "UTF-8")
+assert_packages(c(MBA_PACKAGES, "fim4r", "testthat"))
+results <- testthat::test_dir(mba_path("tests", "testthat"), reporter = "summary", stop_on_failure = TRUE, stop_on_warning = TRUE)
+checks <- as.data.frame(results)
+cat(sprintf("%d tests, %d passed expectations, %d skipped.\n", nrow(checks), sum(checks$passed), sum(checks$skipped)))

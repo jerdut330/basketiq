@@ -1,0 +1,13 @@
+.git
+.runtime
+.Rhistory
+.RData
+.Rproj.user
+.Rprofile
+data
+results
+tests
+
+!deploy/seed/**
+!deploy/vendor/**
+.env

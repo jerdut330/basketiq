@@ -1,0 +1,25 @@
+benchmark:
+  fractions: [1.00]
+  supports: [0.01]
+  repetitions: 1
+  seed: 502
+  min_length: 1
+  max_length: 3
+  rare_count: 1
+  timeout_sec: 60
+  memory_mib: 0
+  mode: research
+  dev_invoices: 1200
+rules:
+  support: 0
+  confidence: 0.30
+  lift: 1
+  count: 1
+  min_length: 2
+  max_length: 3
+  single_rhs: true
+  redundant: false
+stability:
+  support: 0.005
+  confidence: 0.30
+  lift: 1

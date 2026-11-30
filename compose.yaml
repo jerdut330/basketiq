@@ -1,0 +1,37 @@
+name: basketiq
+
+services:
+  basketiq:
+    build: "."
+    restart: unless-stopped
+    volumes:
+      - basketiq_state:/var/lib/basketiq
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:10000/basketiq.svg"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 4
+
+  proxy:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    depends_on:
+      basketiq:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      BASKETIQ_HOST: ${BASKETIQ_HOST:?Set BASKETIQ_HOST in .env}
+      BASKETIQ_USER: ${BASKETIQ_USER:-evaluator}
+      BASKETIQ_PASSWORD_HASH: ${BASKETIQ_PASSWORD_HASH:?Set BASKETIQ_PASSWORD_HASH in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  basketiq_state:
+  caddy_data:
+  caddy_config:

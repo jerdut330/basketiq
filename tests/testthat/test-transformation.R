@@ -1,0 +1,30 @@
+test_that("sparse basket conversion deduplicates items and keeps empty invoices", {
+  lines <- data.table::data.table(invoice = c("1", "1", "1", "2"), stock_code = c("A", "A", "B", "B"))
+  tx <- sparse_transactions(lines, c("1", "2", "3"), "A")
+  expect_s4_class(tx, "transactions")
+  expect_equal(arules::size(tx), c(1L, 0L, 0L))
+  expect_equal(unname(arules::itemFrequency(tx)), 1 / 3)
+  expect_equal(transaction_stats(tx)$empty, 2)
+  empty <- sparse_transactions(lines, c("1", "2", "3"), character())
+  expect_equal(dim(empty), c(3L, 0L))
+})
+
+test_that("invoice subsets are reproducible, nested and carry all selected lines", {
+  ids <- as.character(1:20)
+  a <- nested_invoices(c(ids, ids), c(.25, .5, .75, 1), 502)
+  b <- nested_invoices(rev(ids), c(.25, .5, .75, 1), 502)
+  expect_identical(a, b)
+  expect_equal(unname(lengths(a)), c(5L, 10L, 15L, 20L))
+  expect_true(all(a[[1L]] %in% a[[2L]]) && all(a[[2L]] %in% a[[3L]]) && all(a[[3L]] %in% a[[4L]]))
+  lines <- data.table::data.table(invoice = rep(ids, each = 2), stock_code = rep(c("A", "B"), 20L))
+  expect_true(all(arules::size(sparse_transactions(lines, a[[2L]])) == 2L))
+  expect_equal(safe_universe(lines, a, .2, 50)$effective, 1L)
+})
+
+test_that("support conversion handles exact boundaries and invalid inputs", {
+  expect_identical(minimum_count(.14, 50), 7L)
+  expect_identical(minimum_count(.5, 5), 3L)
+  expect_identical(minimum_count(.001, 5), 1L)
+  expect_error(minimum_count(0, 5), "Minimum support")
+  expect_error(minimum_count(.5, 0), "Transaction count")
+})

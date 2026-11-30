@@ -1,0 +1,32 @@
+Package: marketBasketStudy
+Type: Project
+Title: Association Rule Mining Algorithms for Market Basket Analysis
+Version: 1.0.0
+Encoding: UTF-8
+Depends: R (>= 4.5.0)
+Imports:
+    arules,
+    arulesViz,
+    bslib,
+    callr,
+    data.table,
+    digest,
+    dplyr,
+    DT,
+    fim4r,
+    ggplot2,
+    jsonlite,
+    Matrix,
+    plotly,
+    ps,
+    readxl,
+    scales,
+    shiny,
+    visNetwork,
+    yaml
+Suggests:
+    curl,
+    httpuv,
+    renv,
+    testthat,
+    writexl

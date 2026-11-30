@@ -1,0 +1,11 @@
+fractions: [0.25, 0.50, 0.75, 1.00]
+supports: [0.05, 0.02, 0.01, 0.005]
+repetitions: 3
+seed: 502
+min_length: 1
+max_length: 3
+rare_count: 1
+timeout_sec: 60
+memory_mib: 0
+mode: research
+dev_invoices: 1200
