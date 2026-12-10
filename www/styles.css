@@ -336,3 +336,57 @@ table.dataTable tbody tr:hover>* { box-shadow:inset 0 0 0 9999px var(--iq-muted)
 .iq-example-meta .iq-badge { margin:0; }
 @media(max-width:900px) { .iq-valid { grid-template-columns:minmax(0,1fr); } }
 .iq-panel .dataTables_wrapper { overflow-x:auto; max-width:100%; }
+
+/* ===== Palettes: 4 colours each (background, ink, accent, second). Everything else is mixed from them. ===== */
+:root { --p-bg:#faf4e8; --p-ink:#2b2118; --p-accent:#b5532e; --p-second:#d9a21b; } /* cream, dark brown, terracotta, mustard */
+:root:not([data-iq-theme="dark"]) {
+  --iq-bg:var(--p-bg); --iq-surface:color-mix(in srgb,var(--p-bg) 35%,#fff); --iq-muted:color-mix(in srgb,var(--p-bg) 88%,var(--p-ink));
+  --iq-text:var(--p-ink); --iq-secondary:color-mix(in srgb,var(--p-ink) 72%,var(--p-bg)); --iq-faint:color-mix(in srgb,var(--p-ink) 55%,var(--p-bg));
+  --iq-line:color-mix(in srgb,var(--p-ink) 12%,transparent); --iq-line-strong:color-mix(in srgb,var(--p-ink) 22%,transparent);
+  --iq-accent:var(--p-accent); --iq-accent-ink:color-mix(in srgb,var(--p-accent) 85%,#000); --iq-accent-soft:color-mix(in srgb,var(--p-accent) 14%,var(--p-bg));
+  --iq-second:var(--p-second); --iq-second-ink:color-mix(in srgb,var(--p-second) 70%,#000); --iq-second-soft:color-mix(in srgb,var(--p-second) 14%,var(--p-bg));
+}
+:root[data-iq-theme="dark"] {
+  --iq-bg:color-mix(in srgb,var(--p-ink) 60%,#000); --iq-surface:color-mix(in srgb,var(--p-ink) 75%,#000); --iq-muted:color-mix(in srgb,var(--p-ink) 85%,#000);
+  --iq-text:var(--p-bg); --iq-secondary:color-mix(in srgb,var(--p-bg) 72%,var(--p-ink)); --iq-faint:color-mix(in srgb,var(--p-bg) 55%,var(--p-ink));
+  --iq-accent:color-mix(in srgb,var(--p-accent) 75%,#fff); --iq-accent-ink:color-mix(in srgb,var(--p-accent) 65%,#fff); --iq-accent-soft:color-mix(in srgb,var(--p-accent) 25%,#000);
+  --iq-second:color-mix(in srgb,var(--p-second) 75%,#fff); --iq-second-ink:color-mix(in srgb,var(--p-second) 65%,#fff); --iq-second-soft:color-mix(in srgb,var(--p-second) 22%,#000);
+}
+/* Where the second colour shows: headline figures, the featured block, quick picks and the KDD steps */
+.iq-feature { background:var(--iq-second-soft); border-color:color-mix(in srgb,var(--iq-second) 25%,transparent); }
+.iq-facts-row dt,.iq-card-figure,.iq-howto dt { color:var(--iq-second-ink); }
+.iq-steps li:first-child { border-top-color:var(--iq-second); }
+.iq-chip:hover { background:var(--iq-second-soft); border-color:var(--iq-second); color:var(--iq-text); }
+.iq-brand img { border-radius:8px; }
+/* Dark mode v2: neutral charcoal for every palette (tinted darks went muddy); palette colours only as accents */
+:root[data-iq-theme="dark"] {
+  --iq-bg:#111214; --iq-surface:#1a1b1f; --iq-muted:#24262b; --iq-text:#ecedf0; --iq-secondary:#b3b6bd; --iq-faint:#868a93;
+  --iq-line:rgba(236,237,240,.10); --iq-line-strong:rgba(236,237,240,.20);
+  --iq-accent:color-mix(in srgb,var(--p-accent) 70%,#fff); --iq-accent-ink:color-mix(in srgb,var(--p-accent) 60%,#fff);
+  --iq-accent-soft:color-mix(in srgb,var(--p-accent) 18%,#1a1b1f); --iq-on-accent:#111214;
+  --iq-second:color-mix(in srgb,var(--p-second) 70%,#fff); --iq-second-ink:color-mix(in srgb,var(--p-second) 62%,#fff);
+  --iq-second-soft:#1a1b1f;
+}
+:root[data-iq-theme="dark"] .iq-feature { background:var(--iq-surface); border-color:color-mix(in srgb,var(--iq-second) 35%,transparent); }
+:root[data-iq-theme="dark"] .iq-receipt,:root[data-iq-theme="dark"] .iq-receipt::after { background-color:#222429; }
+:root[data-iq-theme="dark"] .iq-receipt::after { background:linear-gradient(-45deg,transparent 4px,#222429 0) 0 0/12px 8px, linear-gradient(45deg,transparent 4px,#222429 0) 0 0/12px 8px; }
+/* Mustard needs a deeper shade for readable numbers */
+:root:not([data-iq-theme="dark"]) { --iq-second-ink:#8a6400; --iq-second-soft:color-mix(in srgb,#d9a21b 20%,#faf4e8); }
+
+/* Dark mode, warm: a brown-black base so terracotta and mustard look intended, not pasted on */
+:root[data-iq-theme="dark"] {
+  --iq-bg:#15110d; --iq-surface:#1e1914; --iq-muted:#2a231c; --iq-text:#f3ebdd; --iq-secondary:#c3b7a5; --iq-faint:#978b7a;
+  --iq-line:rgba(243,235,221,.10); --iq-line-strong:rgba(243,235,221,.20);
+  --iq-accent:#e0855f; --iq-accent-ink:#ec9a77; --iq-accent-soft:#3a2418; --iq-on-accent:#1a120c;
+  --iq-second:#e8b84a; --iq-second-ink:#efc566; --iq-second-soft:#241d12;
+}
+:root[data-iq-theme="dark"] .iq-feature { background:#241d12; border-color:rgba(232,184,74,.25); }
+:root[data-iq-theme="dark"] .iq-receipt { background-color:#272019; }
+:root[data-iq-theme="dark"] .iq-receipt::after { background:linear-gradient(-45deg,transparent 4px,#272019 0) 0 0/12px 8px, linear-gradient(45deg,transparent 4px,#272019 0) 0 0/12px 8px; }
+
+/* "How to read it": a highlighted card in the second colour, with the three numbers as chips */
+.iq-howto-card { margin:24px 0 0; padding:20px; border-radius:16px; background:var(--iq-second-soft); border:1px solid color-mix(in srgb,var(--iq-second) 35%,transparent); }
+.iq-howto-card h2 { font-size:16px; font-weight:600; margin:0 0 12px; }
+.iq-howto-card .iq-howto { margin:0; padding:0; border:0; gap:12px 14px; align-items:center; }
+.iq-howto-card .iq-howto dt { justify-self:start; padding:4px 10px; border-radius:8px; background:var(--iq-surface); color:var(--iq-accent-ink); font-size:15px; box-shadow:0 1px 2px rgba(43,33,24,.08); }
+.iq-howto-card .iq-howto dd { color:var(--iq-text); }

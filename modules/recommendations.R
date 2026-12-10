@@ -74,11 +74,11 @@ mod_recommendations_server <- function(id, published) {
       top <- head(matches(), 1L)
       shiny::req(nrow(top) == 1L)
       pct <- round(100 * top$confidence)
-      shiny::tags$dl(class = "iq-howto",
+      shiny::tags$section(class = "iq-howto-card", shiny::h2("How to read the receipt"), shiny::tags$dl(class = "iq-howto",
         shiny::tags$dt(paste0(pct, "%")), shiny::tags$dd(sprintf("Out of every 100 orders with %s, %d also had %s.",
           iq_name(top$product), pct, iq_name(top$with_product))),
         shiny::tags$dt(fmt_number(top$baskets_together)), shiny::tags$dd("Real orders that had both. More orders, more reason to trust it."),
-        shiny::tags$dt(fmt_times(top$lift)), shiny::tags$dd("How much more often they are bought together than if shoppers picked at random."))
+        shiny::tags$dt(fmt_times(top$lift)), shiny::tags$dd("How much more often they are bought together than if shoppers picked at random.")))
     })
     output$table <- DT::renderDT({
       rows <- data.table::copy(matches())[, with_product := iq_name(with_product)]
