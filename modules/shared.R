@@ -43,10 +43,9 @@ section_intro <- function(title, subtitle) {
   shiny::div(class = "section-intro", shiny::h1(title), shiny::p(subtitle))
 }
 
-kpi <- function(label, value, caption = NULL, icon = "chart") {
+kpi <- function(label, value, caption = NULL, icon = NULL) { # icon kept for old callers; stat tiles carry no icons
   shiny::div(class = "metric-card",
-    shiny::div(class = "metric-top", shiny::span(class = "metric-label", label),
-      shiny::span(class = "metric-icon", iq_icon(icon, 15))),
+    shiny::div(class = "metric-label", label),
     shiny::div(class = "metric-value", value),
     if (!is.null(caption)) shiny::div(class = "metric-caption", caption))
 }
@@ -78,6 +77,12 @@ iq_glossary <- function(terms = names(source), source = IQ_GLOSSARY) {
   shiny::tags$dl(class = "iq-glossary", lapply(terms, function(term) {
     shiny::tagList(shiny::tags$dt(term), shiny::tags$dd(source[[term]]))
   }))
+}
+
+# Progressive disclosure: extra charts, tables and definitions start folded away.
+iq_details <- function(title, ...) {
+  shiny::tags$details(class = "iq-details", shiny::tags$summary(iq_icon("chevron", 18), title),
+    shiny::div(class = "iq-details-body", ...))
 }
 
 iq_facts <- function(labels, values) shiny::div(class = "iq-list", Map(function(label, value) {
@@ -128,7 +133,7 @@ iq_plotly <- function(plot, dark = FALSE) {
     font = list(family = family, color = text, size = 12),
     legend = list(orientation = "h", x = 0, y = 1.12, yanchor = "bottom", font = list(family = family, color = text), title = list(text = "")),
     hoverlabel = list(bgcolor = if (dark) "#182131" else "#ffffff", font = list(color = text, family = family)))
-  plotly::config(widget, displaylogo = FALSE, responsive = TRUE, modeBarButtonsToRemove = c("lasso2d", "select2d"))
+  plotly::config(widget, displayModeBar = FALSE, responsive = TRUE) # no toolbar: the charts are for reading, not editing
 }
 
 bind_chart <- function(output, id, chart, empty = "Nothing to show for this choice.") {

@@ -11,7 +11,7 @@ for (file in c("shell", "shared", "overview", "recommendations", "benchmark", "v
 }
 
 published <- iq_load_published()
-pages <- unlist(lapply(IQ_NAV, names), use.names = FALSE)
+pages <- names(IQ_PAGES)
 
 ui <- iq_shell(list(
   shiny::tabPanel("Overview", value = "overview", mod_overview_ui("overview")),
