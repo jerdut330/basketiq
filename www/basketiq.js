@@ -19,7 +19,7 @@
     root.dataset.bsTheme = dark ? "dark" : "light";
     root.dataset.iqTheme = dark ? "dark" : "light";
     byId("iq-theme")?.setAttribute("aria-pressed", String(dark));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#15110d" : "#faf4e8");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0a" : "#f4f4f5");
     if (connected) Shiny.setInputValue("iq_theme", dark ? "dark" : "light");
   };
   applyTheme();

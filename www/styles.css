@@ -390,3 +390,43 @@ table.dataTable tbody tr:hover>* { box-shadow:inset 0 0 0 9999px var(--iq-muted)
 .iq-howto-card .iq-howto { margin:0; padding:0; border:0; gap:12px 14px; align-items:center; }
 .iq-howto-card .iq-howto dt { justify-self:start; padding:4px 10px; border-radius:8px; background:var(--iq-surface); color:var(--iq-accent-ink); font-size:15px; box-shadow:0 1px 2px rgba(43,33,24,.08); }
 .iq-howto-card .iq-howto dd { color:var(--iq-text); }
+
+/* ===== Trial palette 2026-12-10: white, black and one lime. Lime is a fill (black text on it); a deep olive carries lime-coloured text on white. ===== */
+:root:not([data-iq-theme="dark"]) {
+  --iq-bg:#ffffff; --iq-surface:#ffffff; --iq-muted:#f4f4f5; --iq-text:#0a0a0a; --iq-secondary:#52525b; --iq-faint:#71717a;
+  --iq-line:rgba(10,10,10,.10); --iq-line-strong:rgba(10,10,10,.22);
+  --iq-accent:#c4f82a; --iq-accent-ink:#3f6212; --iq-accent-soft:#f1fccf; --iq-on-accent:#0a0a0a;
+  --iq-second:#c4f82a; --iq-second-ink:#0a0a0a; --iq-second-soft:#f1fccf;
+  --bs-link-color-rgb:63,98,18; --bs-primary:#0a0a0a; --bs-primary-rgb:10,10,10;
+}
+:root[data-iq-theme="dark"] {
+  --iq-bg:#0a0a0a; --iq-surface:#141414; --iq-muted:#1f1f1f; --iq-text:#fafafa; --iq-secondary:#a1a1aa; --iq-faint:#71717a;
+  --iq-line:rgba(250,250,250,.10); --iq-line-strong:rgba(250,250,250,.22);
+  --iq-accent:#c4f82a; --iq-accent-ink:#c4f82a; --iq-accent-soft:#1b2309; --iq-on-accent:#0a0a0a;
+  --iq-second:#c4f82a; --iq-second-ink:#c4f82a; --iq-second-soft:#141414;
+  --bs-link-color-rgb:196,248,42; --bs-primary-rgb:196,248,42;
+}
+/* On white, thin lines in lime vanish: tabs, focus and step rules go black there */
+:root:not([data-iq-theme="dark"]) .iq-tab::after { background:#0a0a0a; }
+:root:not([data-iq-theme="dark"]) .iq-steps li:first-child { border-top-color:#0a0a0a; }
+:root:not([data-iq-theme="dark"]) :focus-visible { outline-color:#0a0a0a; }
+:root:not([data-iq-theme="dark"]) .btn-primary { --bs-btn-hover-bg:#b2ea12; --bs-btn-hover-border-color:#b2ea12; --bs-btn-hover-color:#0a0a0a; --bs-btn-active-bg:#b2ea12; --bs-btn-active-color:#0a0a0a; }
+/* The featured block: solid lime in light mode, a lime-edged card in dark mode */
+:root:not([data-iq-theme="dark"]) .iq-feature { background:#c4f82a; border-color:#c4f82a; }
+:root:not([data-iq-theme="dark"]) .iq-feature, :root:not([data-iq-theme="dark"]) .iq-feature * { color:#0a0a0a; }
+:root[data-iq-theme="dark"] .iq-feature { background:#141414; border-color:rgba(196,248,42,.35); }
+:root[data-iq-theme="dark"] .iq-receipt,:root[data-iq-theme="dark"] .iq-receipt::after { background-color:#161616; }
+:root[data-iq-theme="dark"] .iq-receipt::after { background:linear-gradient(-45deg,transparent 4px,#161616 0) 0 0/12px 8px, linear-gradient(45deg,transparent 4px,#161616 0) 0 0/12px 8px; }
+.iq-howto-card { border-color:color-mix(in srgb,#c4f82a 60%,transparent); }
+:root:not([data-iq-theme="dark"]) .iq-feature .btn, :root:not([data-iq-theme="dark"]) .iq-feature .btn * { background:#0a0a0a; border-color:#0a0a0a; color:#c4f82a; }
+:root:not([data-iq-theme="dark"]) .iq-feature .btn:hover { background:#262626; border-color:#262626; }
+/* Headline key word: a lime highlighter stroke under black text (light), plain lime (dark) */
+:root:not([data-iq-theme="dark"]) .iq-title em { color:#0a0a0a; background:linear-gradient(transparent 58%,#c4f82a 58%,#c4f82a 92%,transparent 92%); padding:0 .06em; }
+/* v2 of the trial: white, black and grey carry the page; lime only as a small accent */
+:root:not([data-iq-theme="dark"]) { --iq-bg:#f4f4f5; --iq-surface:#ffffff; --iq-muted:#e4e4e7; --iq-second-soft:#f4f4f5; }
+:root:not([data-iq-theme="dark"]) .iq-feature { background:#e4e4e7; border-color:#d4d4d8; }
+:root[data-iq-theme="dark"] { --iq-bg:#0a0a0a; --iq-surface:#18181b; --iq-muted:#27272a; }
+:root[data-iq-theme="dark"] .iq-feature { background:#27272a; border-color:#3f3f46; }
+:root[data-iq-theme="dark"] .iq-receipt,:root[data-iq-theme="dark"] .iq-receipt::after { background-color:#1f1f23; }
+:root[data-iq-theme="dark"] .iq-receipt::after { background:linear-gradient(-45deg,transparent 4px,#1f1f23 0) 0 0/12px 8px, linear-gradient(45deg,transparent 4px,#1f1f23 0) 0 0/12px 8px; }
+.iq-howto-card { background:var(--iq-muted); border-color:var(--iq-line-strong); }
