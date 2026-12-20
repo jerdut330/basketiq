@@ -62,6 +62,9 @@ test_that("every page renders from the published results without errors", {
     expect_match(as.character(output$answer$html), "ECLAT")
     expect_match(as.character(output$ranking$html), "SaM")
     expect_true(length(output$scale) > 0)
+    session$setInputs(support = "0.05")
+    expect_equal(full()$itemset_count[[1L]], 29L)
+    expect_match(as.character(output$answer$html), "noise")
   })
   shiny::testServer(env$mod_validation_server, args = list(published = p), {
     theme(session)
